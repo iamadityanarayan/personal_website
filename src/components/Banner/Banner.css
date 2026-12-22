@@ -1,0 +1,193 @@
+.banner__tech-orbit {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  perspective: 700px;
+}
+
+.banner__tech-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--site-accent) 55%, transparent);
+  box-shadow:
+    0 0 0.6rem color-mix(in srgb, var(--site-accent) 32%, transparent),
+    inset 0 0 0.6rem color-mix(in srgb, var(--site-accent) 18%, transparent);
+  animation:
+    banner-orbit-ring 40s linear infinite,
+    banner-ring-glow 5s ease-in-out infinite;
+}
+
+.banner__tech-ring--outer {
+  inset: 3%;
+}
+
+.banner__tech-ring--middle {
+  inset: 14%;
+  animation-duration: 34s, 5s;
+  animation-direction: reverse, normal;
+  animation-delay: 0s, -1.5s;
+}
+
+.banner__tech-ring--inner {
+  inset: 25%;
+  animation-duration: 28s, 5s;
+  animation-delay: 0s, -3s;
+}
+
+.banner__tech-ring::before,
+.banner__tech-ring::after {
+  content: '';
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--site-accent);
+  box-shadow: 0 0 1rem var(--site-accent);
+}
+
+.banner__tech-ring::before {
+  top: -0.45rem;
+  left: calc(50% - 0.375rem);
+}
+
+.banner__tech-ring::after {
+  bottom: -0.45rem;
+  right: calc(50% - 0.375rem);
+}
+
+.banner__tech {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: max-content;
+  transform-style: preserve-3d;
+  --banner-orbit-radius: 9.5rem;
+  animation: banner-tech-orbit 40s linear infinite;
+}
+
+.banner__tech-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.45rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: var(--bs-body-bg);
+  box-shadow:
+    0 0.35rem 0.65rem rgba(0, 0, 0, 0.12),
+    0 0.8rem 1.3rem rgba(0, 0, 0, 0.08);
+  font-weight: 500;
+  transform-style: preserve-3d;
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 280ms ease;
+  will-change: transform;
+}
+
+.banner__tech:hover .banner__tech-card {
+  box-shadow:
+    0 0.6rem 0.8rem rgba(0, 0, 0, 0.14),
+    0 1.5rem 2rem rgba(0, 0, 0, 0.2);
+  transform: translateZ(1.5rem) rotateX(16deg) rotateY(-12deg) scale(1.08);
+}
+
+.banner__tech svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  filter: drop-shadow(0 2px 1px color-mix(in srgb, currentColor 35%, black));
+  transform: translateZ(0.6rem);
+}
+
+.banner__tech-label {
+  display: inline-block;
+  text-shadow:
+    0 1px 0 color-mix(in srgb, currentColor 45%, black),
+    0 2px 3px rgba(0, 0, 0, 0.2);
+  transform: translateZ(0.8rem);
+}
+
+.banner__tech--react {
+  color: #61dafb;
+  --banner-orbit-angle: 0deg;
+}
+
+.banner__tech--typescript {
+  color: #3178c6;
+  --banner-orbit-angle: 90deg;
+}
+
+.banner__tech--javascript {
+  color: #f7df1e;
+  --banner-orbit-angle: 180deg;
+}
+
+.banner__tech--node {
+  color: #5fa04e;
+  --banner-orbit-angle: 270deg;
+}
+
+:root[data-bs-theme='light'] .banner__tech-card {
+  color: inherit;
+  background: #000;
+}
+
+@keyframes banner-orbit-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes banner-ring-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0.35rem color-mix(in srgb, var(--site-accent) 20%, transparent),
+      inset 0 0 0.35rem color-mix(in srgb, var(--site-accent) 10%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 1.25rem color-mix(in srgb, var(--site-accent) 65%, transparent),
+      inset 0 0 1rem color-mix(in srgb, var(--site-accent) 35%, transparent);
+  }
+}
+
+@keyframes banner-tech-orbit {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(var(--banner-orbit-angle))
+      translateY(calc(var(--banner-orbit-radius) * -1))
+      rotate(calc(var(--banner-orbit-angle) * -1));
+  }
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(calc(var(--banner-orbit-angle) + 360deg))
+      translateY(calc(var(--banner-orbit-radius) * -1))
+      rotate(calc((var(--banner-orbit-angle) + 360deg) * -1));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .banner__tech-orbit {
+    width: min(18rem, 90vw);
+  }
+
+  .banner__tech {
+    --banner-orbit-radius: 7.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner__tech-ring,
+  .banner__tech {
+    animation: none;
+  }
+
+  .banner__tech-card {
+    transition: none;
+  }
+}

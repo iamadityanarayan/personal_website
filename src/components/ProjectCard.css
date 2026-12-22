@@ -1,0 +1,190 @@
+.project-card {
+  overflow: hidden;
+}
+
+.project-card__cover,
+.project-card__image {
+  display: block;
+  width: calc(100% - 1.5rem);
+  aspect-ratio: 16 / 9;
+  margin: 0.75rem 0.75rem 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.project-card__cover {
+  --project-preview-accent: #198754;
+  --project-preview-tint: #dcefe5;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.48), transparent 35%),
+    linear-gradient(135deg, var(--project-preview-tint), #edf2f7);
+}
+
+.project-card__cover[data-project='MySpace'] {
+  --project-preview-accent: #168d91;
+  --project-preview-tint: #d7f0ed;
+}
+
+.project-card__cover[data-project='IdeaBox'] {
+  --project-preview-accent: #7058c7;
+  --project-preview-tint: #e8e1fb;
+}
+
+.project-card__cover[data-project='Southwest Airlines'] {
+  --project-preview-accent: #1768a8;
+  --project-preview-tint: #dcecf8;
+}
+
+.project-card__cover[data-project='OrthoQ'] {
+  --project-preview-accent: #238a78;
+  --project-preview-tint: #daf0e9;
+}
+
+.project-card__cover[data-project='STAFFIT'] {
+  --project-preview-accent: #bc6a32;
+  --project-preview-tint: #f7e7d8;
+}
+
+.project-card__cover[data-project='Personal portfolio'] {
+  --project-preview-accent: #28775f;
+  --project-preview-tint: #dfefe7;
+}
+
+.project-card__mock-window {
+  width: 84%;
+  height: 82%;
+  overflow: hidden;
+  border: 1px solid rgba(32, 46, 58, 0.12);
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.92);
+  transform: perspective(700px) rotateY(-5deg) rotateX(2deg);
+}
+
+.project-card__mock-toolbar {
+  display: flex;
+  height: 1.5rem;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.55rem;
+  border-bottom: 1px solid rgba(32, 46, 58, 0.08);
+  background: #f7f8fa;
+}
+
+.project-card__mock-toolbar > span:not(.project-card__mock-url) {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--project-preview-accent);
+  opacity: 0.45;
+}
+
+.project-card__mock-url {
+  overflow: hidden;
+  margin-left: 0.4rem;
+  color: #64748b;
+  font-size: 0.55rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-card__mock-body {
+  display: flex;
+  height: calc(100% - 1.5rem);
+}
+
+.project-card__mock-nav {
+  display: flex;
+  width: 16%;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.65rem 0.35rem;
+  border-right: 1px solid rgba(32, 46, 58, 0.08);
+}
+
+.project-card__mock-nav i,
+.project-card__mock-heading,
+.project-card__mock-copy,
+.project-card__mock-stats i,
+.project-card__mock-chart i {
+  display: block;
+  border-radius: 0.2rem;
+  background: var(--project-preview-tint);
+}
+
+.project-card__mock-nav i {
+  height: 0.25rem;
+}
+
+.project-card__mock-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.65rem;
+}
+
+.project-card__mock-heading {
+  width: 42%;
+  height: 0.45rem;
+  background: var(--project-preview-accent);
+  opacity: 0.78;
+}
+
+.project-card__mock-copy {
+  width: 68%;
+  height: 0.25rem;
+  opacity: 0.8;
+}
+
+.project-card__mock-stats {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.project-card__mock-stats i {
+  flex: 1;
+  height: 1rem;
+}
+
+.project-card__mock-chart {
+  display: flex;
+  height: 2rem;
+  align-items: end;
+  gap: 0.3rem;
+  padding: 0.3rem 0.45rem 0;
+  border-radius: 0.2rem;
+  background: color-mix(in srgb, var(--project-preview-tint) 58%, white);
+}
+
+.project-card__mock-chart i {
+  flex: 1;
+  height: 45%;
+  background: var(--project-preview-accent);
+  opacity: 0.7;
+}
+
+.project-card__mock-chart i:nth-child(2) {
+  height: 72%;
+}
+
+.project-card__mock-chart i:nth-child(3) {
+  height: 56%;
+}
+
+.project-card__mock-chart i:nth-child(4) {
+  height: 90%;
+}
+
+.project-card__mock-chart i:nth-child(5) {
+  height: 64%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__mock-window {
+    transform: none;
+  }
+}

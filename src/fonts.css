@@ -1,0 +1,29 @@
+:root {
+  --font-google-sans: "Google Sans", sans-serif;
+  --font-lora: "Lora", serif;
+  --font-merriweather: "Merriweather", serif;
+  --font-roboto-slab: "Roboto Slab", serif;
+}
+
+body {
+  font-family: var(--font-roboto-slab);
+}
+
+.font-google-sans {
+  font-family: var(--font-google-sans);
+}
+
+.font-lora {
+  font-family: var(--font-lora);
+}
+
+.font-merriweather {
+  font-family: var(--font-merriweather);
+  font-optical-sizing: auto;
+  font-variation-settings: "wdth" 100;
+}
+
+.font-roboto-slab {
+  font-family: var(--font-roboto-slab);
+  font-optical-sizing: auto;
+}

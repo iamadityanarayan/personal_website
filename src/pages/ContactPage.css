@@ -1,0 +1,17 @@
+.contact-card__details {
+  min-width: 0;
+}
+
+.contact-card__value {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-card__copy-button {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
