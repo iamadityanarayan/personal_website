@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom'
+import RouteErrorFallback from '../components/RouteErrorFallback'
 import SiteLayout from '../layouts/SiteLayout'
 import {
   AboutPage,
@@ -14,6 +15,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <SiteLayout />,
+    errorElement: <RouteErrorFallback />,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'about', element: <AboutPage /> },

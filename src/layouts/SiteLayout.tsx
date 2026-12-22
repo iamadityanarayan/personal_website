@@ -1,10 +1,26 @@
-import { Suspense } from 'react'
+import { Suspense, useCallback, useEffect, useState } from 'react'
 import { Col, Container, Row } from 'react-bootstrap'
 import { Outlet, ScrollRestoration } from 'react-router-dom'
+import PageLoader from '../components/PageLoader'
 import SiteFooter from '../components/SiteFooter'
 import Sidebar from '../components/Sidebar/Sidebar'
 
+type RouteLoadTrackerProps = {
+  onLoaded: () => void
+}
+
+const RouteLoadTracker = ({ onLoaded }: RouteLoadTrackerProps) => {
+  useEffect(() => {
+    onLoaded()
+  }, [onLoaded])
+
+  return null
+}
+
 const SiteLayout = () => {
+  const [hasLoadedRoute, setHasLoadedRoute] = useState(false)
+  const markRouteLoaded = useCallback(() => setHasLoadedRoute(true), [])
+
   return (
     <>
       <a href="#main-content" className="visually-hidden-focusable">
@@ -20,16 +36,11 @@ const SiteLayout = () => {
               id="main-content"
               className="container-fluid flex-grow-1 p-3 p-md-4 p-xl-5"
             >
-              <Suspense
-                fallback={
-                  <div className="d-flex min-vh-50 align-items-center justify-content-center">
-                    <span className="spinner-border text-success" role="status">
-                      <span className="visually-hidden">Loading page</span>
-                    </span>
-                  </div>
-                }
-              >
-                <Outlet />
+              <Suspense fallback={<PageLoader fullScreen={!hasLoadedRoute} />}>
+                <>
+                  <Outlet />
+                  <RouteLoadTracker onLoaded={markRouteLoaded} />
+                </>
               </Suspense>
             </main>
             <SiteFooter />

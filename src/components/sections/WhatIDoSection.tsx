@@ -2,14 +2,23 @@ import { Card, Col, Row } from 'react-bootstrap'
 import SectionHeading from '../SectionHeading'
 import { expertise } from '../../data/siteContent'
 
-const WhatIDoSection = () => {
+type WhatIDoSectionProps = {
+  showHeading?: boolean
+}
+
+const WhatIDoSection = ({ showHeading = true }: WhatIDoSectionProps) => {
   return (
-    <section id="what-i-do" className="py-4 py-lg-5">
-      <SectionHeading
-        eyebrow="Expertise"
-        title="What I do"
-        description="I guide products from technical design through implementation, optimization, and release."
-      />
+    <section
+      id="what-i-do"
+      className={showHeading ? 'py-4 py-lg-5' : 'pb-4 pb-lg-5'}
+    >
+      {showHeading && (
+        <SectionHeading
+          eyebrow="Expertise"
+          title="What I do"
+          description="I guide products from technical design through implementation, optimization, and release."
+        />
+      )}
       <Row className="g-4">
         {expertise.map(({ title, description, highlights, icon: Icon }) => (
           <Col key={title} md={6} xl={4}>

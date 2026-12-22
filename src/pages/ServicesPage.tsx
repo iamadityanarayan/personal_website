@@ -5,7 +5,7 @@ import usePageTitle from '../hooks/usePageTitle'
 
 const ServicesPage = () => {
   usePageTitle(
-    'What I do',
+    'Engineering services',
     'Explore full-stack product development, React and TypeScript frontend engineering, API integration, system design, testing, and performance.',
   )
 
@@ -14,10 +14,10 @@ const ServicesPage = () => {
       <SectionHeading
         level="h1"
         eyebrow="Capabilities"
-        title="What I do"
-        description="Frontend-focused full-stack engineering, system design, and technical delivery grounded in hands-on product experience."
+        title="Engineering services"
+        description="Frontend-focused full-stack engineering, system design, and technical delivery grounded in hands-on product experience—from technical design through implementation, optimization, and release."
       />
-      <WhatIDoSection />
+      <WhatIDoSection showHeading={false} />
       <TechStackSection />
     </>
   )
